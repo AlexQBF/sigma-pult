@@ -4,49 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пульт Vektor Sigma, прототип</title>
-<meta name="claude:search" content="Кликабельный прототип центра управления Vektor Sigma: дашборды продаж по дням, неделям и месяцам, топ позиций и клиентов, склад, воронка amoCRM, статусы и настройки Telegram-ботов, общий журнал запросов и экран доступа с ролями. Можно переключать период, сегмент и роль зрителя. Цифры и клиенты примерные. Похоже на BI-панель или админку.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Кликабельный прототип центра управления Vektor Sigma в сдержанном стиле Apple: продажи по дням, неделям и месяцам, топ позиций и клиентов, склад, воронка amoCRM, статусы и настройки Telegram-ботов, общий журнал запросов и экран доступа с ролями. Можно переключать период, сегмент и роль зрителя. Цифры и клиенты примерные. Похоже на BI-панель или админку.">
 <style>
-/* План: рабочая панель. Слева разделы, справа экран. Синий акцент для b2c, янтарный для b2b; зелёный, жёлтый, красный только для состояния. */
-:root{--bg:#F3F5F8;--card:#FFFFFF;--ink:#16202E;--mute:#667085;--line:#D8DEE8;--soft:#EDF0F5;--acc:#2F6BE0;--acc2:#D9820B;--ok:#1F9D61;--warn:#B7791F;--bad:#D93D5C;
---f-d:"Unbounded","Onest",system-ui,sans-serif;--f-b:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0E141D;--card:#18212E;--ink:#E7ECF3;--mute:#8D99AB;--line:#2C3848;--soft:#1F2A39;--acc:#6C9BFF;--acc2:#F5A93B;--ok:#3DCB86;--warn:#E8B649;--bad:#FF6B88}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0E141D;--card:#18212E;--ink:#E7ECF3;--mute:#8D99AB;--line:#2C3848;--soft:#1F2A39;--acc:#6C9BFF;--acc2:#F5A93B;--ok:#3DCB86;--warn:#E8B649;--bad:#FF6B88}
+/* План: системный шрифт, нейтральная палитра Apple, один синий акцент для данных и действий.
+   Слева полупрозрачная колонка разделов, справа один главный экран: число, график, строка показателей, затем списки. */
+:root{--bg:#F5F5F7;--card:#FFFFFF;--ink:#1D1D1F;--ink2:#6E6E73;--ink3:#A1A1A6;--hair:rgba(0,0,0,.09);--fill:rgba(118,118,128,.12);--thumb:#FFFFFF;
+--blue:#0071E3;--b2:#D1D1D6;--up:#248A3D;--down:#D70015;--ok:#34C759;--warn:#FF9F0A;--bad:#FF3B30;--mat:rgba(245,245,247,.72);
+--ease-out:cubic-bezier(.23,1,.32,1);--f:system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000000;--card:#1C1C1E;--ink:#F5F5F7;--ink2:#98989D;--ink3:#636366;--hair:rgba(255,255,255,.12);--fill:rgba(118,118,128,.24);--thumb:#636366;
+--blue:#0A84FF;--b2:#48484A;--up:#30D158;--down:#FF453A;--mat:rgba(0,0,0,.66)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#000000;--card:#1C1C1E;--ink:#F5F5F7;--ink2:#98989D;--ink3:#636366;--hair:rgba(255,255,255,.12);--fill:rgba(118,118,128,.24);--thumb:#636366;
+--blue:#0A84FF;--b2:#48484A;--up:#30D158;--down:#FF453A;--mat:rgba(0,0,0,.66)}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--f-b);font-variant-numeric:tabular-nums}
-button,select,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-h1,h2,h3{margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .9375rem/1.47 var(--f);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;transition:transform .1s ease-out}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
+h1,h2{margin:0;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body data-role="owner">
 
 <style>
-.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100%}
-.nav{background:var(--card);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
-.brand{font:600 15px/1.2 var(--f-d);padding:4px 10px 14px}
-.brand small{display:block;font:400 12px var(--f-b);color:var(--mute);margin-top:4px}
-.nav button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px;font-weight:500}
-.nav button:hover{background:var(--soft)}
-.nav button[aria-current="page"]{background:var(--acc);color:#fff}
-.nav .n{font-size:12px;border-radius:999px;padding:0 7px;background:var(--bad);color:#fff}
-.main{padding:18px 22px 40px;min-width:0}
-.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.bar h1{font:600 20px/1.2 var(--f-d)}
-.bar label{color:var(--mute);font-size:13px;display:flex;gap:8px;align-items:center}
-.bar select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
-.demo{background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;color:var(--mute);font-size:13px;margin-bottom:16px}
+.app{display:grid;grid-template-columns:13.5rem minmax(0,1fr);min-height:100%}
+.nav{position:sticky;top:0;align-self:start;height:100vh;padding:1.5rem .75rem;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--hair)}
+.brand{padding:0 .625rem 1.25rem;font-weight:600;letter-spacing:-.01em}
+.brand span{display:block;font-weight:400;font-size:.8125rem;color:var(--ink2);letter-spacing:0}
+.nav button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:none;border:0;border-radius:8px;padding:.4rem .625rem;font-size:.875rem}
+.nav button[aria-current="page"]{background:var(--fill);font-weight:500}
+.nav .n{font-size:.75rem;color:var(--ink2)}
+@media (hover:hover) and (pointer:fine){.nav button:hover{background:var(--fill)}}
+.main{padding:2rem 2.5rem 3.5rem;min-width:0;max-width:66rem}
+.top{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:flex-end;justify-content:space-between;margin-bottom:.25rem}
+.top h1{font-size:2.125rem;line-height:1.1;font-weight:700;letter-spacing:-.022em}
+.as{display:flex;align-items:center;gap:.625rem;font-size:.8125rem;color:var(--ink2)}
+.sample{color:var(--ink2);font-size:.8125rem;margin:0 0 1.5rem;max-width:65ch}
 @media (max-width:820px){.app{grid-template-columns:minmax(0,1fr)}
- .nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}
- .brand{display:none}.nav button{white-space:nowrap}.main{padding:14px 16px 32px}}
+ .nav{position:sticky;z-index:5;height:auto;flex-direction:row;gap:4px;padding:.5rem .75rem;border-right:0;border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none;background:var(--mat);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+ .nav::-webkit-scrollbar{display:none}
+ .brand{display:none}.nav button{white-space:nowrap;gap:.375rem;padding:.4rem .75rem}
+ .main{padding:1.25rem 1rem 2.5rem}.top h1{font-size:1.75rem}}
+@media (prefers-reduced-transparency:reduce){.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 <div class="app">
 <nav class="nav" aria-label="Разделы">
-  <div class="brand">Пульт Vektor Sigma<small>центр управления</small></div>
+  <div class="brand">Vektor Sigma<span>Пульт</span></div>
   <button data-go="sales" type="button">Продажи</button>
   <button data-go="stock" type="button">Склад</button>
   <button data-go="amo" type="button">amoCRM</button>
@@ -55,211 +60,217 @@ h1,h2,h3{margin:0;text-wrap:balance}
   <button data-go="access" type="button">Доступ</button>
 </nav>
 <main class="main">
-<div class="bar">
+<div class="top">
   <h1 id="vt">Продажи</h1>
-  <label>Смотреть как
-    <select id="role"><option value="owner">Владелец</option><option value="manager">Менеджер</option></select>
-  </label>
+  <div class="as">Смотреть как
+    <div class="seg" id="role" role="group" aria-label="Роль"><i class="thumb"></i><button type="button" data-v="owner" aria-pressed="true">Владелец</button><button type="button" data-v="manager">Менеджер</button></div>
+  </div>
 </div>
-<div class="demo">Прототип. Бренды, боты, склады и версии настоящие. Цифры, клиенты и записи журнала примерные, живых данных из МоегоСклада и amoCRM здесь нет.</div>
+<p class="sample">Прототип. Бренды, боты, склады и версии настоящие, цифры, клиенты и записи журнала примерные.</p>
 
 <style>
 section[data-view]{display:none}
 section[data-view].on{display:block}
-.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px;max-width:100%;overflow-x:auto}
-.seg button{white-space:nowrap}
-@media (max-width:640px){.seg button{padding:6px 9px!important;font-size:14px}.chart text{font-size:12px!important}}
-.seg button{border:0;background:none;border-radius:8px;padding:6px 12px;font-weight:500;color:var(--mute)}
-.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
-.kpi,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.kpi .l{color:var(--mute);font-size:13px}
-.kpi .v{font:700 26px/1.2 var(--f-b);margin:4px 0 2px}
-.kpi .d{font-size:13px;font-weight:500}
-.up{color:var(--ok)}.down{color:var(--bad)}
-.card h2{font:700 15px/1.3 var(--f-b);margin-bottom:10px}
-.card h2 small{font-weight:400;color:var(--mute);margin-left:6px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
-.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-bottom:6px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-.chart{width:100%;height:auto;display:block}
-.chart text{fill:var(--mute);font-size:11px;font-family:var(--f-b)}
-.chart .g{stroke:var(--line);stroke-width:1}
-.chart rect.c{fill:var(--acc)}.chart rect.b{fill:var(--acc2)}
-.chart g.col:hover rect{opacity:.75}
-.tip{min-height:1.5em;font-size:13px;color:var(--mute);margin-top:4px}
-.rows{display:grid;gap:9px;margin:0;padding:0;list-style:none}
-.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:14px}
-.rows .nm{overflow-wrap:anywhere}
-.rows .nm small{color:var(--mute);margin-left:6px}
-.rows .vl{font-weight:700;text-align:right}
-.rows .br{grid-column:1/3;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
-.rows .br b{display:block;height:100%;border-radius:3px;background:var(--acc)}
-.rows .br b.alt{background:var(--mute)}
+.seg{position:relative;display:inline-flex;background:var(--fill);border-radius:9px;padding:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{position:relative;z-index:1;border:0;background:none;border-radius:7px;padding:.3rem .8rem;font-size:.8125rem;font-weight:500;white-space:nowrap}
+.seg .thumb{position:absolute;top:2px;bottom:2px;left:0;width:0;border-radius:7px;background:var(--thumb);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
+.seg.ready .thumb{transition:transform .2s var(--ease-out),width .2s var(--ease-out)}
+.filters{display:flex;flex-wrap:wrap;gap:.625rem;margin-bottom:1.25rem}
+.panel{background:var(--card);border-radius:20px;padding:1.5rem}
+.lead .l{color:var(--ink2);font-size:.875rem}
+.lead .v{font-size:3rem;line-height:1.08;font-weight:600;letter-spacing:-.03em;margin:.125rem 0 .25rem}
+.d{font-size:.8125rem;color:var(--ink2)}
+.d b{font-weight:500}.d .up{color:var(--up)}.d .down{color:var(--down)}
+.key{display:flex;gap:1rem;font-size:.8125rem;color:var(--ink2);margin:1.25rem 0 .25rem}
+.key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.375rem}
+.chartbox{position:relative}
+.chart{width:100%;height:auto;display:block;touch-action:pan-y}
+.chart text{fill:var(--ink3);font-size:11px;font-family:var(--f)}
+.chart .g{stroke:var(--hair);stroke-width:1}
+.chart .t{fill:var(--b2)}.chart .c{fill:var(--blue)}
+.chart .col{transition:opacity .15s ease}
+.chart.hov .col{opacity:.35}.chart.hov .col.h{opacity:1}
+.chart.intro .col{transform-box:fill-box;transform-origin:50% 100%;animation:grow .5s var(--ease-out) both;animation-delay:calc(var(--i)*7ms)}
+@keyframes grow{from{opacity:0;transform:scaleY(.55)}}
+.tt{position:absolute;left:0;top:0;pointer-events:none;background:var(--card);border-radius:10px;padding:.4rem .625rem;font-size:.8125rem;line-height:1.35;white-space:nowrap;box-shadow:0 0 0 1px var(--hair),0 8px 24px rgba(0,0,0,.14);opacity:0;transform:translate(-50%,-100%) scale(.97);transform-origin:50% 100%;transition:opacity .125s var(--ease-out),transform .125s var(--ease-out)}
+.tt.on{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.tt.fast{transition-duration:0s}
+.tt span{display:block;color:var(--ink2)}.tt b{font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));margin-top:1.25rem;border-top:1px solid var(--hair)}
+.strip>div{padding:1rem 1rem 0 0}
+.strip .l{color:var(--ink2);font-size:.8125rem}
+.strip .v{font-size:1.375rem;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(18.5rem,1fr));gap:1.75rem 1.25rem;margin-top:2rem}
+.grp h2{font-size:.8125rem;font-weight:400;color:var(--ink2);padding:0 1rem .5rem}
+.list{background:var(--card);border-radius:14px;margin:0;padding:0 1rem;list-style:none}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem 1rem;padding:.7rem 0;border-top:1px solid var(--hair);font-size:.875rem}
+.list li:first-child{border-top:0}
+.list .nm{overflow-wrap:anywhere}
+.list .nm small{display:block;color:var(--ink2);font-size:.75rem}
+.list .vl{font-weight:600;text-align:right;white-space:nowrap}
+.list .br{grid-column:1/3;height:3px;border-radius:2px;background:var(--fill);overflow:hidden;margin-top:.3rem}
+.list .br b{display:block;height:100%;border-radius:2px;background:var(--blue)}
+.list .br b.alt{background:var(--ink3)}
 body[data-role="manager"] .own{display:none!important}
-.mgr{display:none}
-body[data-role="manager"] .mgr{display:block}
+@media (max-width:640px){.strip{grid-template-columns:1fr 1fr;row-gap:.25rem}.strip.flat{row-gap:1rem}.panel{padding:1.125rem;border-radius:18px}.lead .v{font-size:2.5rem}.chart text{font-size:12px}}
 </style>
 
 <section data-view="sales" class="on">
   <div class="filters">
-    <div class="seg" id="per" role="group" aria-label="Период">
-      <button type="button" data-v="7">7 дней</button><button type="button" data-v="30" aria-pressed="true">30 дней</button>
-      <button type="button" data-v="12w">12 недель</button><button type="button" data-v="12m">12 месяцев</button>
-    </div>
-    <div class="seg" id="sg" role="group" aria-label="Сегмент">
-      <button type="button" data-v="all" aria-pressed="true">Все</button><button type="button" data-v="c">b2c</button><button type="button" data-v="b">b2b</button>
-    </div>
-    <div class="seg" id="mt" role="group" aria-label="Показатель">
-      <button type="button" data-v="n" aria-pressed="true">Заказы</button><button type="button" data-v="r">Выручка</button>
-    </div>
+    <div class="seg" id="per" role="group" aria-label="Период"><i class="thumb"></i>
+      <button type="button" data-v="7">7 дней</button><button type="button" data-v="30" aria-pressed="true">30 дней</button><button type="button" data-v="12w">12 недель</button><button type="button" data-v="12m">12 месяцев</button></div>
+    <div class="seg" id="sg" role="group" aria-label="Сегмент"><i class="thumb"></i>
+      <button type="button" data-v="all" aria-pressed="true">Все</button><button type="button" data-v="c">b2c</button><button type="button" data-v="b">b2b</button></div>
+    <div class="seg" id="mt" role="group" aria-label="Показатель"><i class="thumb"></i>
+      <button type="button" data-v="n" aria-pressed="true">Заказы</button><button type="button" data-v="r">Выручка</button></div>
   </div>
-  <div class="kpis">
-    <div class="kpi"><div class="l">Заказов</div><div class="v" id="k-n"></div><div class="d" id="k-nd"></div></div>
-    <div class="kpi"><div class="l">Выручка</div><div class="v" id="k-r"></div><div class="d" id="k-rd"></div></div>
-    <div class="kpi"><div class="l">Средний чек</div><div class="v" id="k-a"></div><div class="d" id="k-ad"></div></div>
-    <div class="kpi own"><div class="l">Маржа</div><div class="v" id="k-m"></div><div class="d" id="k-md"></div></div>
+  <div class="panel">
+    <div class="lead"><div class="l" id="ld-l"></div><div class="v" id="ld-v"></div><div class="d" id="ld-d"></div></div>
+    <div class="key"><span><i style="background:var(--blue)"></i>b2c</span><span><i style="background:var(--b2)"></i>b2b</span></div>
+    <div class="chartbox"><svg class="chart intro" id="chart" viewBox="0 0 760 250" role="img" aria-label="Столбчатый график"></svg><div class="tt" id="tt"></div></div>
+    <div class="strip" id="strip"></div>
   </div>
-  <div class="card">
-    <h2 id="ch-t">Заказы по дням</h2>
-    <div class="legend"><span><i style="background:var(--acc)"></i>b2c</span><span><i style="background:var(--acc2)"></i>b2b</span></div>
-    <svg class="chart" id="chart" viewBox="0 0 760 250" role="img" aria-label="Столбчатый график"></svg>
-    <div class="tip" id="tip">Наведи или нажми на столбец, чтобы увидеть цифры.</div>
-  </div>
-  <div class="cols">
-    <div class="card"><h2>Топ позиций<small>по выручке</small></h2><ol class="rows" id="top-p"></ol></div>
-    <div class="card"><h2>Топ клиентов<small>по выручке</small></h2><ol class="rows" id="top-c"></ol></div>
-    <div class="card"><h2>Бренды<small>доля в выручке табака</small></h2><ol class="rows" id="top-b"></ol></div>
+  <div class="groups">
+    <div class="grp"><h2>Топ позиций по выручке</h2><ol class="list" id="top-p"></ol></div>
+    <div class="grp"><h2>Топ клиентов по выручке</h2><ol class="list" id="top-c"></ol></div>
+    <div class="grp"><h2>Доля брендов в выручке табака</h2><ol class="list" id="top-b"></ol></div>
   </div>
 </section>
 
 <style>
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;color:var(--mute);font-weight:500;font-size:12.5px;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child td{border-bottom:0}
+.tbl{background:var(--card);border-radius:14px;padding:.25rem 1rem;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.875rem}
+th{text-align:left;color:var(--ink2);font-weight:400;font-size:.75rem;padding:.6rem .75rem .5rem 0;white-space:nowrap}
+td{padding:.65rem .75rem .65rem 0;border-top:1px solid var(--hair);vertical-align:top}
+td:last-child,th:last-child{padding-right:0}
 td.r,th.r{text-align:right}
-.scroll{overflow-x:auto}
-.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:500;white-space:nowrap;background:var(--soft);color:var(--mute)}
-.pill.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
-.pill.warn{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
-.pill.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.st{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;color:var(--ink2)}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink3);flex-shrink:0}
+.st.ok::before{background:var(--ok)}.st.warn::before{background:var(--warn)}.st.bad::before{background:var(--bad)}
+.strip.flat{margin-top:0;border-top:0}
+.strip.flat>div{padding-top:0}
+.sub{color:var(--ink2);font-size:.75rem}
 </style>
 <section data-view="stock">
-  <div class="kpis">
-    <div class="kpi"><div class="l">Позиций в наличии</div><div class="v">984</div><div class="d" style="color:var(--mute)">три склада суммарно</div></div>
-    <div class="kpi"><div class="l">Свои табаки в наличии</div><div class="v">698</div><div class="d" style="color:var(--mute)">7 брендов</div></div>
-    <div class="kpi"><div class="l">Заканчивается</div><div class="v" style="color:var(--warn)">23</div><div class="d" style="color:var(--mute)">меньше недели продаж</div></div>
-    <div class="kpi"><div class="l">Лежит без движения</div><div class="v">41</div><div class="d" style="color:var(--mute)">60+ дней без продаж</div></div>
-  </div>
-  <div class="cols" style="margin-top:0">
-    <div class="card"><h2>Скоро закончится<small>по темпу продаж</small></h2><div class="scroll"><table id="t-low">
+  <div class="panel"><div class="strip flat">
+    <div><div class="l">Позиций в наличии</div><div class="v">984</div><div class="sub">три склада суммарно</div></div>
+    <div><div class="l">Свои табаки</div><div class="v">698</div><div class="sub">7 брендов</div></div>
+    <div><div class="l">Заканчивается</div><div class="v">23</div><div class="sub">меньше недели продаж</div></div>
+    <div><div class="l">Без движения</div><div class="v">41</div><div class="sub">60+ дней без продаж</div></div>
+  </div></div>
+  <div class="groups">
+    <div class="grp"><h2>Скоро закончится, по темпу продаж</h2><div class="tbl"><table id="t-low">
       <thead><tr><th>Позиция</th><th class="r">Остаток</th><th class="r">Хватит на</th><th>Состояние</th></tr></thead><tbody></tbody></table></div></div>
-    <div class="card"><h2>Остаток по складам<small>пачек</small></h2><ol class="rows" id="wh"></ol>
-      <h2 style="margin-top:18px">Без движения<small>самые дорогие остатки</small></h2><ol class="rows" id="dead"></ol></div>
+    <div class="grp"><h2>Остаток по складам, пачек</h2><ol class="list" id="wh"></ol>
+      <h2 style="margin-top:1.75rem">Без движения, самые дорогие остатки</h2><ol class="list" id="dead"></ol></div>
   </div>
 </section>
 
 <section data-view="amo">
-  <div class="kpis">
-    <div class="kpi"><div class="l">Новых заявок за 30 дней</div><div class="v">64</div><div class="d up">+9 к прошлым 30 дням</div></div>
-    <div class="kpi"><div class="l">Дошли до оплаты</div><div class="v">38%</div><div class="d down">−3 п.п.</div></div>
-    <div class="kpi"><div class="l">Средний срок сделки</div><div class="v">2,4 дня</div><div class="d" style="color:var(--mute)">от заявки до отгрузки</div></div>
-    <div class="kpi"><div class="l">Зависли без ответа</div><div class="v" style="color:var(--warn)">7</div><div class="d" style="color:var(--mute)">больше 48 часов</div></div>
-  </div>
-  <div class="cols" style="margin-top:0">
-    <div class="card"><h2>Воронка<small>30 дней</small></h2><ol class="rows" id="funnel"></ol></div>
-    <div class="card"><h2>Сделки по менеджерам<small>30 дней</small></h2><div class="scroll"><table>
+  <div class="panel"><div class="strip flat">
+    <div><div class="l">Новых заявок за 30 дней</div><div class="v">64</div><div class="d"><b class="up">+9</b> к прошлым 30 дням</div></div>
+    <div><div class="l">Дошли до оплаты</div><div class="v">38%</div><div class="d"><b class="down">−3 п.п.</b></div></div>
+    <div><div class="l">Средний срок сделки</div><div class="v">2,4 дня</div><div class="sub">от заявки до отгрузки</div></div>
+    <div><div class="l">Без ответа</div><div class="v">7</div><div class="sub">больше 48 часов</div></div>
+  </div></div>
+  <div class="groups">
+    <div class="grp"><h2>Воронка за 30 дней</h2><ol class="list" id="funnel"></ol></div>
+    <div class="grp"><h2>Сделки по менеджерам за 30 дней</h2><div class="tbl"><table>
       <thead><tr><th>Менеджер</th><th class="r">В работе</th><th class="r">Закрыто</th><th class="r">Конверсия</th></tr></thead>
       <tbody><tr><td>Юра</td><td class="r">9</td><td class="r">14</td><td class="r">44%</td></tr>
       <tr><td>Даня</td><td class="r">6</td><td class="r">8</td><td class="r">36%</td></tr>
       <tr><td>Колян</td><td class="r">3</td><td class="r">2</td><td class="r">29%</td></tr></tbody></table></div>
-      <p style="color:var(--mute);font-size:13px;margin:12px 0 0">Этапы воронки условные. Настоящие названия подтянутся из вашей amoCRM.</p></div>
+      <p class="sub" style="padding:.625rem 1rem 0;margin:0">Этапы воронки условные. Настоящие названия подтянутся из вашей amoCRM.</p></div>
   </div>
 </section>
 
 <style>
-.bots{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-.bot{border-left:4px solid var(--line)}
-.bot.ok{border-left-color:var(--ok)}.bot.warn{border-left-color:var(--warn)}
-.bot header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
-.bot h2{margin:0}
-.bot .at{color:var(--mute);font-size:13px}
-.bot dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px;font-size:14px}
-.bot dt{color:var(--mute)}.bot dd{margin:0;text-align:right}
-.bot .note{font-size:13px;border-radius:8px;padding:7px 10px;background:color-mix(in srgb,var(--warn) 14%,transparent);margin-bottom:10px}
-.bot details{border-top:1px solid var(--line);padding-top:8px}
-.bot summary{cursor:pointer;font-weight:500;color:var(--acc)}
-.set{display:grid;grid-template-columns:1fr 130px;gap:6px 10px;align-items:center;margin-top:10px;font-size:13.5px}
-.set input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
-.set .save{grid-column:1/3;justify-self:start;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:6px 14px;font-weight:500;margin-top:4px}
-.set .done{grid-column:1/3;color:var(--ok);font-size:13px;min-height:1.4em}
+.bots{display:grid;grid-template-columns:repeat(auto-fit,minmax(18.5rem,1fr));gap:1.25rem;align-items:start}
+.bot{background:var(--card);border-radius:14px;padding:0 1rem}
+.bot header{display:flex;justify-content:space-between;gap:.75rem;align-items:flex-start;padding:.9rem 0 .8rem}
+.bot h2{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.bot .at{color:var(--ink2);font-size:.8125rem}
+.bot dl{margin:0;font-size:.875rem}
+.bot dl div{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-top:1px solid var(--hair)}
+.bot dt{color:var(--ink2)}.bot dd{margin:0;text-align:right}
+.bot .note{display:flex;gap:.5rem;font-size:.8125rem;line-height:1.4;padding:.7rem 0;border-top:1px solid var(--hair)}
+.bot .note::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warn);margin-top:.4rem;flex-shrink:0}
+.bot details{border-top:1px solid var(--hair)}
+.bot summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;padding:.7rem 0;font-size:.875rem;color:var(--blue)}
+.bot summary::-webkit-details-marker{display:none}
+.bot summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--ink3);border-bottom:1.5px solid var(--ink3);transform:rotate(-45deg);transition:transform .2s var(--ease-out);margin-right:3px}
+.bot details[open] summary::after{transform:rotate(45deg)}
+.set{display:grid;grid-template-columns:1fr 8.5rem;gap:.5rem .75rem;align-items:center;padding-bottom:1rem;font-size:.8125rem}
+.set input{width:100%;background:var(--fill);border:0;border-radius:8px;padding:.4rem .6rem}
+.set .save{grid-column:1/3;justify-self:start;background:var(--blue);color:#fff;border:0;border-radius:980px;padding:.4rem 1rem;font-weight:500;margin-top:.25rem}
+.set .done{grid-column:1/3;color:var(--ink2);min-height:1.3em;opacity:0;transition:opacity .2s ease}
+.set .done.on{opacity:1}
 </style>
 <section data-view="bots">
   <div class="bots" id="bots"></div>
 </section>
 
 <style>
-.find{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;min-width:220px;flex:1;max-width:340px}
-.who{white-space:nowrap}
-.q{min-width:220px}
-@media (max-width:640px){#t-log thead{display:none}#t-log tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}#t-log tr:last-child{border-bottom:0}
-#t-log td{padding:0;border:0}#t-log td:nth-child(1){color:var(--mute)}#t-log td:nth-child(2){font-weight:700}#t-log td:nth-child(3){color:var(--mute);text-align:right}
-#t-log td:nth-child(4){grid-column:1/4;min-width:0}#t-log td:nth-child(5){grid-column:1/3}.find{max-width:none}}
+.find{background:var(--fill);border:0;border-radius:9px;padding:.35rem .75rem;font-size:.875rem;min-width:13rem;flex:1;max-width:20rem}
+.find::placeholder{color:var(--ink2)}
+.who{white-space:nowrap;color:var(--ink2)}
+.q{min-width:14rem}
+.cnt{color:var(--ink2);font-size:.8125rem;padding:.75rem 1rem 0;margin:0}
+@media (max-width:640px){#t-log thead{display:none}#t-log tr{display:grid;grid-template-columns:auto 1fr auto;gap:.125rem .625rem;padding:.7rem 0;border-top:1px solid var(--hair)}#t-log tr:first-child{border-top:0}
+ #t-log td{padding:0;border:0}#t-log td:nth-child(1){color:var(--ink2)}#t-log td:nth-child(2){font-weight:600}#t-log td:nth-child(3){text-align:right}
+ #t-log td:nth-child(4){grid-column:1/4;min-width:0}#t-log td:nth-child(5){grid-column:1/3}.find{max-width:none}}
 </style>
 <section data-view="log">
   <div class="filters">
-    <div class="seg" id="lb" role="group" aria-label="Бот">
+    <div class="seg" id="lb" role="group" aria-label="Бот"><i class="thumb"></i>
       <button type="button" data-v="all" aria-pressed="true">Все</button><button type="button" data-v="Миксы">Миксы</button><button type="button" data-v="Аналоги">Аналоги</button>
-      <button type="button" data-v="Склад">Склад</button><button type="button" data-v="Клиенты">Клиенты</button><button type="button" data-v="Амбассадор">Амбассадор</button>
-    </div>
+      <button type="button" data-v="Склад">Склад</button><button type="button" data-v="Клиенты">Клиенты</button><button type="button" data-v="Амбассадор">Амбассадор</button></div>
     <input class="find" id="lf" type="search" placeholder="Поиск по запросам" aria-label="Поиск по запросам">
   </div>
-  <div class="card"><div class="scroll"><table id="t-log">
+  <div class="tbl"><table id="t-log">
     <thead><tr><th>Время</th><th>Бот</th><th>Кто</th><th>Что спросили</th><th>Итог</th><th class="r">OpenAI</th></tr></thead><tbody></tbody></table></div>
-    <div class="tip" id="lc"></div></div>
+  <p class="cnt" id="lc"></p>
 </section>
 
 <style>
-.checks{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px}
-.checks li{display:grid;grid-template-columns:20px 1fr;gap:8px}
-.checks li::before{content:"";width:14px;height:14px;border-radius:50%;margin-top:4px;background:var(--ok)}
-.yes{color:var(--ok);font-weight:700}.no{color:var(--mute)}
+.checks{background:var(--card);border-radius:14px;margin:0;padding:0 1rem;list-style:none;font-size:.875rem}
+.checks li{display:grid;grid-template-columns:1.25rem 1fr;gap:.5rem;padding:.7rem 0;border-top:1px solid var(--hair)}
+.checks li:first-child{border-top:0}
+.checks li::before{content:"✓";color:var(--up);font-weight:600}
+.yes{color:var(--up);font-weight:600}.no{color:var(--ink3)}
 </style>
 <section data-view="access">
-  <div class="cols" style="margin-top:0">
-    <div class="card"><h2>Люди и роли</h2><div class="scroll"><table>
+  <div class="groups" style="margin-top:0">
+    <div class="grp"><h2>Люди и роли</h2><div class="tbl"><table>
       <thead><tr><th>Кто</th><th>Роль</th><th>Вход</th><th>Был в пульте</th></tr></thead>
-      <tbody><tr><td>Колян</td><td><span class="pill ok">Владелец</span></td><td>почта + код</td><td>сегодня 21:40</td></tr>
-      <tr><td>Разработчик</td><td><span class="pill ok">Владелец</span></td><td>почта + код</td><td>сейчас</td></tr>
-      <tr><td>Юра</td><td><span class="pill">Менеджер</span></td><td>почта + код</td><td>сегодня 18:05</td></tr>
-      <tr><td>Даня</td><td><span class="pill">Менеджер</span></td><td>почта + код</td><td>вчера</td></tr>
-      <tr><td>Глеб</td><td><span class="pill">Амбассадор</span></td><td>почта + код</td><td>08.12</td></tr></tbody></table></div></div>
-    <div class="card"><h2>Кто что видит</h2><div class="scroll"><table>
+      <tbody><tr><td>Колян</td><td>Владелец</td><td>почта и код</td><td>сегодня 21:40</td></tr>
+      <tr><td>Разработчик</td><td>Владелец</td><td>почта и код</td><td>сейчас</td></tr>
+      <tr><td>Юра</td><td>Менеджер</td><td>почта и код</td><td>сегодня 18:05</td></tr>
+      <tr><td>Даня</td><td>Менеджер</td><td>почта и код</td><td>вчера</td></tr>
+      <tr><td>Глеб</td><td>Амбассадор</td><td>почта и код</td><td>08.12</td></tr></tbody></table></div></div>
+    <div class="grp"><h2>Кто что видит</h2><div class="tbl"><table>
       <thead><tr><th>Раздел</th><th>Владелец</th><th>Менеджер</th><th>Амбассадор</th></tr></thead>
-      <tbody><tr><td>Заказы и выручка</td><td class="yes">да</td><td class="yes">да</td><td class="no">нет</td></tr>
-      <tr><td>Маржа и себестоимость</td><td class="yes">да</td><td class="no">нет</td><td class="no">нет</td></tr>
-      <tr><td>Склад</td><td class="yes">да</td><td class="yes">да</td><td class="no">нет</td></tr>
-      <tr><td>amoCRM</td><td class="yes">да</td><td class="yes">свои сделки</td><td class="no">нет</td></tr>
-      <tr><td>Настройки ботов</td><td class="yes">да</td><td class="no">нет</td><td class="no">нет</td></tr>
-      <tr><td>Отчёты амбассадора</td><td class="yes">да</td><td class="no">нет</td><td class="yes">свои</td></tr></tbody></table></div>
-      <p style="color:var(--mute);font-size:13px;margin:12px 0 0">Переключи «Смотреть как» наверху: у менеджера пропадают маржа, склад-бот и настройки.</p></div>
-  </div>
-  <div class="cols">
-    <div class="card"><h2>Журнал доступа<small>кто что открывал</small></h2><div class="scroll"><table>
+      <tbody><tr><td>Заказы и выручка</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td></tr>
+      <tr><td>Маржа и себестоимость</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+      <tr><td>Склад</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td></tr>
+      <tr><td>amoCRM</td><td class="yes">✓</td><td>свои сделки</td><td class="no">—</td></tr>
+      <tr><td>Настройки ботов</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+      <tr><td>Отчёты амбассадора</td><td class="yes">✓</td><td class="no">—</td><td>свои</td></tr></tbody></table></div>
+      <p class="sub" style="padding:.625rem 1rem 0;margin:0">Переключи «Смотреть как» наверху: у менеджера пропадают маржа, склад-бот и настройки.</p></div>
+    <div class="grp"><h2>Журнал доступа</h2><div class="tbl"><table>
       <thead><tr><th>Время</th><th>Кто</th><th>Действие</th></tr></thead>
       <tbody><tr><td>21:40</td><td>Колян</td><td>открыл «Продажи», 12 месяцев</td></tr>
       <tr><td>21:12</td><td>Колян</td><td>выгрузил топ клиентов в Excel</td></tr>
       <tr><td>18:05</td><td>Юра</td><td>открыл «Склад»</td></tr>
       <tr><td>17:48</td><td>Разработчик</td><td>изменил настройку бота «Клиенты»: plan_size 5</td></tr>
-      <tr><td>03:14</td><td>неизвестный</td><td><span class="pill bad">отказ</span> попытка входа с почты не из списка</td></tr></tbody></table></div></div>
-    <div class="card"><h2>Как защищены данные</h2><ul class="checks">
+      <tr><td>03:14</td><td>неизвестный</td><td><span class="st bad">отказ во входе, почта не из списка</span></td></tr></tbody></table></div></div>
+    <div class="grp"><h2>Как защищены данные</h2><ul class="checks">
       <li>Вход только по списку людей и с одноразовым кодом. Ссылка без входа ничего не открывает.</li>
-      <li>Токены МоегоСклада и amoCRM выпущены только на чтение и лежат на сервере. В браузер они не попадают.</li>
-      <li>Маржа и себестоимость отдаются сервером только владельцам, а не прячутся на странице.</li>
+      <li>Токены МоегоСклада и amoCRM выпущены только на чтение и лежат на сервере.</li>
+      <li>Маржу и себестоимость сервер отдаёт только владельцам.</li>
       <li>Каждый просмотр и каждая выгрузка записаны в журнал доступа.</li>
-      <li>Убрали человека из списка: доступ пропал сразу, во всех разделах.</li>
+      <li>Убрали человека из списка, и доступ пропал сразу во всех разделах.</li>
       <li>Код в закрытом репозитории, бэкапы зашифрованы.</li></ul></div>
   </div>
 </section>
@@ -270,6 +281,7 @@ td.r,th.r{text-align:right}
 (function(){
 const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const money=x=>x>=1e6?(x/1e6).toFixed(1).replace('.',',')+' млн ֏':fmt(x)+' ֏';
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
 // ---- примерные данные: 730 дней до 10.12.2026
@@ -290,60 +302,79 @@ function buckets(per){const L=N-1,out=[];
       tmp.push({a:i,b,l:MON[m],t:MON[m]+' '+D[i].d.getUTCFullYear()});i--}out.push(...tmp.reverse())}
   return out}
 
+// ---- переключатели с ползунком
+function place(seg){const b=seg.querySelector('[aria-pressed="true"]'),t=seg.querySelector('.thumb');if(!b||!b.offsetWidth)return;
+  t.style.width=b.offsetWidth+'px';t.style.transform='translateX('+b.offsetLeft+'px)'}
+function placeAll(){document.querySelectorAll('.seg').forEach(place)}
+function seg(id,fn){const el=$(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));place(el);fn(b.dataset.v)})}
+
 const st={per:'30',seg:'all',met:'n'};
 const PROD=[['Deus — Rose Grapefruit, 250 г','Deus',10,9],['Spectrum Classic — Cookies & Milk, 200 г','Spectrum',9,6],['Kraken Medium Seco — Сливочные вафли, 100 г','Kraken',7,8],
  ['Original Virginia Middle — Грейпфрут, 100 г','Original Virginia',7,4],['Satyr Aroma — North Berry, 100 г','Satyr',6,7],['Хулиган — OG Клуб, 200 г','Хулиган',6,3],
- ['Deus — Cooler, 100 г','Deus',5,6],['Spectrum Classic — Orange Mango, 200 г','Spectrum',5,5],['Deus — Sour Berries, 250 г','Deus',4,6],['Kraken Strong Ligero — Малина, 100 г','Kraken',4,3]];
+ ['Deus — Cooler, 100 г','Deus',5,6],['Spectrum Classic — Orange Mango, 200 г','Spectrum',5,5]];
 const CL={c:[['Арам С.',10],['Давид М.',8],['Тигран А.',7],['Нарек К.',6],['Алексей В.',5],['Самвел Г.',4]],
  b:[['Lounge «Арарат»',10],['Кальянная «Дым»',9],['Smoke Point',7],['Бар «Северный»',6],['Hookah Place Центр',5],['Кафе «Двор»',3]]};
 const BR=[['Deus',24],['Spectrum',19],['Kraken',13],['Satyr',11],['Хулиган',9],['Original Virginia',7],['Morpheus',3],['Чужие бренды',14]];
 function share(list,wi,total,part,seed){const q=rng(seed),ws=list.map(x=>x[wi]*(.8+q()*.4)),s=ws.reduce((a,b)=>a+b,0);
   return list.map((x,i)=>({n:x[0],sub:typeof x[1]==='string'?x[1]:'',v:total*part*ws[i]/s})).sort((a,b)=>b.v-a.v)}
-function rows(el,items,f,alt){const mx=Math.max(...items.map(x=>x.v));el.innerHTML='';
-  for(const it of items){const li=document.createElement('li'),nm=document.createElement('span'),vl=document.createElement('span'),br=document.createElement('span'),b=document.createElement('b');
-    nm.className='nm';nm.textContent=it.n;if(it.sub){const s=document.createElement('small');s.textContent=it.sub;nm.appendChild(s)}
-    vl.className='vl';vl.textContent=f(it.v);br.className='br';b.style.width=Math.max(2,it.v/mx*100)+'%';if(alt&&it.alt)b.className='alt';br.appendChild(b);li.append(nm,vl,br);el.appendChild(li)}}
-function delta(el,now,prev,pp){if(!prev){el.textContent='';return}const d=pp?(now-prev)*100:(now/prev-1)*100;
-  if(Math.abs(d)<(pp?.05:.5)){el.className='d';el.style.color='var(--mute)';el.textContent='как в прошлом периоде';return}el.style.color='';
-  el.className='d '+(d>=0?'up':'down');el.textContent=(d>=0?'+':'−')+Math.abs(d).toFixed(pp?1:0).replace('.',',')+(pp?' п.п.':'%')+' к прошлому периоду'}
+function rows(el,items,f){const mx=Math.max(...items.map(x=>x.v));el.textContent='';
+  for(const it of items){const li=mk('li'),nm=mk('span','nm',it.n),br=mk('span','br'),b=mk('b');
+    if(it.sub)nm.appendChild(mk('small','',it.sub));b.style.width=Math.max(2,it.v/mx*100)+'%';if(it.alt)b.className='alt';br.appendChild(b);li.append(nm,mk('span','vl',f(it.v)),br);el.appendChild(li)}}
+function delta(el,now,prev,pp){el.textContent='';if(!prev)return;const d=pp?(now-prev)*100:(now/prev-1)*100;
+  if(Math.abs(d)<(pp?.05:.5)){el.textContent='как в прошлом периоде';return}
+  el.append(mk('b',d>=0?'up':'down',(d>=0?'+':'−')+Math.abs(d).toFixed(pp?1:0).replace('.',',')+(pp?' п.п.':'%')),' к прошлому периоду')}
 
+const svg=$('chart'),tt=$('tt');let cur=null;
 function sales(){const B=buckets(st.per),a=B[0].a,b=B[B.length-1].b,len=b-a+1,T=sum(a,b,st.seg),P=sum(a-len,a-1,st.seg);
-  $('k-n').textContent=fmt(T.n);$('k-r').textContent=money(T.rv);$('k-a').textContent=money(T.n?T.rv/T.n:0);$('k-m').textContent=(T.rv?T.m/T.rv*100:0).toFixed(1).replace('.',',')+'%';
-  delta($('k-nd'),T.n,P.n);delta($('k-rd'),T.rv,P.rv);delta($('k-ad'),T.n?T.rv/T.n:0,P.n?P.rv/P.n:0);delta($('k-md'),T.rv?T.m/T.rv:0,P.rv?P.m/P.rv:0,1);
-  $('ch-t').textContent=(st.met==='n'?'Заказы':'Выручка')+({7:' по дням',30:' по дням','12w':' по неделям','12m':' по месяцам'})[st.per];
+  const pl=({7:'за 7 дней',30:'за 30 дней','12w':'за 12 недель','12m':'за 12 месяцев'})[st.per];
+  const S=[{k:'n',l:'Заказы',v:fmt(T.n),n:T.n,p:P.n},{k:'r',l:'Выручка',v:money(T.rv),n:T.rv,p:P.rv},
+    {k:'a',l:'Средний чек',v:money(T.n?T.rv/T.n:0),n:T.n?T.rv/T.n:0,p:P.n?P.rv/P.n:0},
+    {k:'m',l:'Маржа',v:(T.rv?T.m/T.rv*100:0).toFixed(1).replace('.',',')+'%',n:T.rv?T.m/T.rv:0,p:P.rv?P.m/P.rv:0,pp:1,own:1}];
+  const lead=S.find(x=>x.k===st.met);$('ld-l').textContent=lead.l+' '+pl;$('ld-v').textContent=lead.v;delta($('ld-d'),lead.n,lead.p);
+  const strip=$('strip');strip.textContent='';for(const x of S){if(x===lead)continue;const c=mk('div',x.own?'own':''),d=mk('div','d');
+    c.append(mk('div','l',x.l),mk('div','v',x.v),d);delta(d,x.n,x.p,x.pp);strip.appendChild(c)}
   // график
-  const svg=$('chart'),nar=svg.getBoundingClientRect().width<520,W=nar?380:760,H=250,L=nar?34:46,R=8,TP=10,BT=28;svg.setAttribute('viewBox','0 0 '+W+' '+H);const vals=B.map(x=>{const c=st.seg==='b'?{n:0,rv:0}:sum(x.a,x.b,'c'),bb=st.seg==='c'?{n:0,rv:0}:sum(x.a,x.b,'b');
-    return{c:st.met==='n'?c.n:c.rv,b:st.met==='n'?bb.n:bb.rv}});
-  let mx=Math.max(1,...vals.map(v=>v.c+v.b));const stp=Math.pow(10,Math.floor(Math.log10(mx))),nice=[1,2,2.5,5,10].map(k=>k*stp).find(k=>mx/k<=5)||mx;mx=Math.ceil(mx/nice)*nice;
-  const y=v=>TP+(H-TP-BT)*(1-v/mx),bw=(W-L-R)/B.length,every=Math.ceil(B.length/(nar?5:10));let h='';
-  for(let v=0;v<=mx+1e-9;v+=nice){h+=`<line class="g" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${st.met==='n'?fmt(v):v>=1e6?(v/1e6).toFixed(1).replace('.',',')+'м':fmt(v/1e3)+'т'}</text>`}
-  B.forEach((x,i)=>{const v=vals[i],x0=L+i*bw+bw*.14,w=bw*.72,yc=y(v.c),yb=y(v.c+v.b);
-    h+=`<g class="col" data-i="${i}"><rect x="${L+i*bw}" y="${TP}" width="${bw}" height="${H-TP-BT}" fill="transparent"/><rect class="c" x="${x0}" y="${yc}" width="${w}" height="${y(0)-yc}" rx="2"/><rect class="b" x="${x0}" y="${yb}" width="${w}" height="${yc-yb}" rx="2"/></g>`;
-    if(i%every===0)h+=`<text x="${L+i*bw+bw/2}" y="${H-9}" text-anchor="middle">${x.l}</text>`});
-  svg.innerHTML=h;const f=st.met==='n'?v=>fmt(v)+' зак.':money;
-  svg.querySelectorAll('.col').forEach(g=>['pointerenter','click'].forEach(ev=>g.addEventListener(ev,()=>{const i=+g.dataset.i,v=vals[i];
-    $('tip').textContent=B[i].t+': '+f(v.c+v.b)+(st.seg==='all'?' (b2c '+f(v.c)+', b2b '+f(v.b)+')':'')})));
+  const nar=svg.getBoundingClientRect().width<520,W=nar?380:760,H=250,L=nar?36:48,R=4,TP=10,BT=26;svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  const vals=B.map(x=>{const c=st.seg==='b'?{n:0,rv:0}:sum(x.a,x.b,'c'),bb=st.seg==='c'?{n:0,rv:0}:sum(x.a,x.b,'b');return{c:st.met==='n'?c.n:c.rv,b:st.met==='n'?bb.n:bb.rv}});
+  let mx=Math.max(1,...vals.map(v=>v.c+v.b));const stp=Math.pow(10,Math.floor(Math.log10(mx))),nice=[1,2,2.5,5,10].map(k=>k*stp).find(k=>mx/k<=4)||mx;mx=Math.ceil(mx/nice)*nice;
+  const y=v=>TP+(H-TP-BT)*(1-v/mx),bw=(W-L-R)/B.length,every=Math.ceil(B.length/(nar?5:10)),ax=v=>st.met==='n'?fmt(v):v>=1e6?(v/1e6).toFixed(1).replace('.',',')+' млн':fmt(v/1e3)+' тыс';let h='';
+  for(let v=0;v<=mx+1e-9;v+=nice)h+=`<line class="g" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${ax(v)}</text>`;
+  const pos=[];B.forEach((x,i)=>{const v=vals[i],w=Math.min(bw*.68,34),x0=L+i*bw+(bw-w)/2,yc=y(v.c),yt=y(v.c+v.b),rx=Math.min(4,w/2);pos.push({x:(x0+w/2)/W,y:yt/H});
+    h+=`<g class="col" data-i="${i}" style="--i:${i}"><rect x="${L+i*bw}" y="${TP}" width="${bw}" height="${H-TP-BT}" fill="transparent"/>`+
+      (v.b?`<rect class="t" x="${x0}" y="${yt}" width="${w}" height="${Math.max(0,y(0)-yt)}" rx="${rx}"/>`:'')+
+      (v.c?`<rect class="c" x="${x0}" y="${yc}" width="${w}" height="${Math.max(0,y(0)-yc)}" rx="${rx}"/>`:'')+`</g>`;
+    if(i%every===0)h+=`<text x="${L+i*bw+bw/2}" y="${H-7}" text-anchor="middle">${x.l}</text>`});
+  svg.innerHTML=h;hide();const f=st.met==='n'?v=>fmt(v)+' зак.':money;
+  cur=i=>{const v=vals[i],box=svg.getBoundingClientRect();tt.textContent='';tt.append(mk('span','',B[i].t),mk('b','',f(v.c+v.b)));
+    if(st.seg==='all')tt.append(mk('span','','b2c '+f(v.c)+', b2b '+f(v.b)));
+    const half=tt.offsetWidth/2+4;tt.style.left=Math.max(half,Math.min(box.width-half,pos[i].x*box.width))+'px';tt.style.top=(pos[i].y*box.height-8)+'px';
+    tt.classList.toggle('fast',tt.classList.contains('on'));tt.classList.add('on');svg.classList.add('hov');
+    svg.querySelectorAll('.col').forEach(g=>g.classList.toggle('h',+g.dataset.i===i))};
   // топы
   const seed=st.per.length*97+st.seg.charCodeAt(0)+(st.per==='7'?3:st.per==='30'?5:7),wi=st.seg==='b'?3:2;
-  rows($('top-p'),share(PROD,wi,T.rv,.34,seed),money);
+  rows($('top-p'),share(PROD,wi,T.rv,.3,seed),money);
   const cl=st.seg==='all'?CL.b.slice(0,4).concat(CL.c.slice(0,2)):CL[st.seg];
   rows($('top-c'),share(cl.map(x=>[x[0],st.seg==='all'?(CL.b.includes(x)?'b2b':'b2c'):'',x[1]]),2,T.rv,st.seg==='c'?.2:.45,seed+1),money);
   const q=rng(seed+2),bs=BR.map(x=>({n:x[0],v:x[1]*(.9+q()*.2),alt:x[0]==='Чужие бренды'})),tot=bs.reduce((a,x)=>a+x.v,0);
-  rows($('top-b'),bs.map(x=>({n:x.n,v:x.v/tot*100,alt:x.alt})),v=>v.toFixed(0)+'%',true)}
+  rows($('top-b'),bs.map(x=>({n:x.n,v:x.v/tot*100,alt:x.alt})),v=>v.toFixed(0)+'%')}
+function hide(){tt.classList.remove('on','fast');svg.classList.remove('hov')}
+svg.addEventListener('pointermove',e=>{const g=e.target.closest('.col');if(g&&cur)cur(+g.dataset.i)});
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.col');if(g&&cur)cur(+g.dataset.i)});
+svg.addEventListener('pointerleave',hide);
+svg.addEventListener('animationend',()=>svg.classList.remove('intro'),{once:true});
+setTimeout(()=>svg.classList.remove('intro'),900);
+seg('per',v=>{st.per=v;sales()});seg('sg',v=>{st.seg=v;sales()});seg('mt',v=>{st.met=v;sales()});sales();
+let rw=innerWidth;addEventListener('resize',()=>{placeAll();if(innerWidth!==rw){rw=innerWidth;sales()}});
 
-function seg(id,key,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(key)st[key]=b.dataset.v;fn(b.dataset.v)})}
-seg('per','per',sales);seg('sg','seg',sales);seg('mt','met',sales);sales();let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;sales()}});
-
-// ---- склад
+// ---- склад и amo
 const LOW=[['Deus — Rose Grapefruit, 250 г',3,'2 дня','bad','срочно'],['Spectrum Classic — Cookies & Milk, 200 г',4,'3 дня','bad','срочно'],
  ['Satyr Aroma — North Berry, 100 г',6,'5 дней','warn','заказать'],['Kraken Medium Seco — Сливочные вафли, 100 г',9,'6 дней','warn','заказать'],
- ['Хулиган Поп — Либерти, 25 г',14,'6 дней','warn','заказать'],['Уголь Coal, 1 кг',11,'9 дней','','в норме']];
+ ['Хулиган Поп — Либерти, 25 г',14,'6 дней','warn','заказать'],['Уголь Coal, 1 кг',11,'9 дней','ok','в норме']];
 const tb=$('t-low').tBodies[0];for(const x of LOW){const tr=tb.insertRow();tr.insertCell().textContent=x[0];
-  let c=tr.insertCell();c.className='r';c.textContent=x[1]+' шт';c=tr.insertCell();c.className='r';c.textContent=x[2];
-  c=tr.insertCell();const p=document.createElement('span');p.className='pill '+x[3];p.textContent=x[4];c.appendChild(p)}
+  let c=tr.insertCell();c.className='r';c.textContent=x[1]+' шт';c=tr.insertCell();c.className='r';c.textContent=x[2];tr.insertCell().appendChild(mk('span','st '+x[3],x[4]))}
 rows($('wh'),[{n:'Багратуняц 17',v:5120},{n:'Багратуняц 17 (нал)',v:2840},{n:'Арт Лаунж',v:910}],v=>fmt(v));
-rows($('dead'),[{n:'Morpheus, 5 вкусов',sub:'94 дня',v:186000,alt:1},{n:'Spectrum Mix, 25 г, 11 вкусов',sub:'71 день',v:142000,alt:1},{n:'Чаши, 6 моделей',sub:'68 дней',v:97000,alt:1}],money,true);
+rows($('dead'),[{n:'Morpheus, 5 вкусов',sub:'94 дня',v:186000,alt:1},{n:'Spectrum Mix, 25 г, 11 вкусов',sub:'71 день',v:142000,alt:1},{n:'Чаши, 6 моделей',sub:'68 дней',v:97000,alt:1}],money);
 rows($('funnel'),[{n:'Новая заявка',v:64},{n:'Взяли в работу',v:51},{n:'Подбор и счёт',v:33},{n:'Оплачено',v:24},{n:'Отгружено',v:22}],v=>fmt(v));
 
 // ---- боты
@@ -362,19 +393,18 @@ const BOTS=[
   set:[['План проходок на месяц','35'],['Вопрос о конце дня','23:00'],['Модель ИИ','gpt-6.2-sol']]},
  {n:'Бэкап',at:'МойСклад + amoCRM',s:'ok',st:'по расписанию',own:1,d:[['Живёт','GitHub Actions'],['Версия','1.0 · 1'],['Последний запуск','01.12, успешно'],['Следующий','01.01 в 04:17'],['Токен amo','проверить срок']],
   set:[['Хранить месяцев','12'],['Кому отчёт','2 человека']]}];
-const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-for(const b of BOTS){const a=mk('article','card bot '+b.s+(b.own?' own':'')),h=mk('header'),l=mk('div');l.append(mk('h2','',b.n),mk('div','at',b.at));h.append(l,mk('span','pill '+b.s,b.st));a.appendChild(h);
-  const dl=mk('dl');for(const [k,v] of b.d){dl.append(mk('dt','',k),mk('dd','',v))}a.appendChild(dl);if(b.note)a.appendChild(mk('div','note',b.note));
-  const det=mk('details','own'),sm=mk('summary','','Настройки'),f=mk('div','set');det.appendChild(sm);
-  b.set.forEach(([k,v],i)=>{const id='set-'+BOTS.indexOf(b)+'-'+i,lab=mk('label','',k),inp=mk('input');lab.htmlFor=id;inp.id=id;inp.value=v;f.append(lab,inp)});
-  const sv=mk('button','save','Сохранить'),dn=mk('div','done');sv.type='button';sv.addEventListener('click',()=>{dn.textContent='Сохранено. В прототипе настройка никуда не уходит.'});
-  f.append(sv,dn);det.appendChild(f);a.appendChild(det);$('bots').appendChild(a)}
+BOTS.forEach((b,bi)=>{const a=mk('article','bot'+(b.own?' own':'')),h=mk('header'),l=mk('div');l.append(mk('h2','',b.n),mk('div','at',b.at));h.append(l,mk('span','st '+b.s,b.st));a.appendChild(h);
+  const dl=mk('dl');for(const [k,v] of b.d){const row=mk('div');row.append(mk('dt','',k),mk('dd','',v));dl.appendChild(row)}a.appendChild(dl);if(b.note)a.appendChild(mk('div','note',b.note));
+  const det=mk('details','own'),f=mk('div','set');det.appendChild(mk('summary','','Настройки'));
+  b.set.forEach(([k,v],i)=>{const id='set-'+bi+'-'+i,lab=mk('label','',k),inp=mk('input');lab.htmlFor=id;inp.id=id;inp.value=v;f.append(lab,inp)});
+  const sv=mk('button','save','Сохранить'),dn=mk('div','done','Сохранено. В прототипе настройка никуда не уходит.');sv.type='button';sv.addEventListener('click',()=>dn.classList.add('on'));
+  f.append(sv,dn);det.appendChild(f);a.appendChild(det);$('bots').appendChild(a)});
 
 // ---- журнал
 const LOG=[['22:14','Миксы','клиент №4821','хочу что-то ягодное с холодком, средней крепости','3 микса и картинка','ok','$0,05'],
  ['21:52','Склад','Колян','сколько заработали за вчера','ответ текстом','ok','$0,04'],
- ['21:30','Аналоги','Юра','скрин заказа на 19 позиций, подбор b2c','картинка с заменами','ok','$0,31'],
  ['21:31','Аналоги','Юра','клиенту с оптовыми ценами','картинка для клиента','ok','$0,00'],
+ ['21:30','Аналоги','Юра','скрин заказа на 19 позиций, подбор b2c','картинка с заменами','ok','$0,31'],
  ['20:47','Амбассадор','Глеб','голосовое, 2 мин 10 с: четыре заведения','4 проходки после «да»','ok','$0,06'],
  ['20:15','Клиенты','Даня','«Беру в работу», клиент из плана недели','отметка в плане','ok','—'],
  ['19:58','Миксы','клиент №4790','голосовое не по теме','отказ: не по теме','warn','$0,01'],
@@ -387,20 +417,22 @@ const LOG=[['22:14','Миксы','клиент №4821','хочу что-то я
  ['10:00','Клиенты','расписание','напоминания взявшим клиентов','2 напоминания в личку','ok','—'],
  ['03:10','Клиенты','расписание','ночное обновление данных','1322 заказа, 257 спящих','ok','—']];
 let lb='all';
-function log(){const q=$('lf').value.trim().toLowerCase(),t=$('t-log').tBodies[0];t.innerHTML='';let n=0;
+function log(){const q=$('lf').value.trim().toLowerCase(),t=$('t-log').tBodies[0];t.textContent='';let n=0;
   for(const x of LOG){if(lb!=='all'&&x[1]!==lb)continue;if(q&&!(x[3]+' '+x[2]+' '+x[4]).toLowerCase().includes(q))continue;n++;
     const tr=t.insertRow();tr.insertCell().textContent=x[0];tr.insertCell().textContent=x[1];let c=tr.insertCell();c.className='who';c.textContent=x[2];
-    c=tr.insertCell();c.className='q';c.textContent=x[3];c=tr.insertCell();c.appendChild(mk('span','pill '+x[5],x[4]));c=tr.insertCell();c.className='r';c.textContent=x[6]}
+    c=tr.insertCell();c.className='q';c.textContent=x[3];tr.insertCell().appendChild(mk('span','st '+x[5],x[4]));c=tr.insertCell();c.className='r';c.textContent=x[6]}
   $('lc').textContent=n?'Показано записей: '+n+' из '+LOG.length+' за сегодня':'Ничего не нашлось. Убери фильтр или измени запрос.'}
-seg('lb',null,v=>{lb=v;log()});$('lf').addEventListener('input',log);log();
+seg('lb',v=>{lb=v;log()});$('lf').addEventListener('input',log);log();
 
 // ---- разделы и роль
 const TT={sales:'Продажи',stock:'Склад',amo:'amoCRM',bots:'Боты',log:'Журнал',access:'Доступ'};
 function show(v){if(!TT[v])v='sales';document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
-  document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('vt').textContent=TT[v]}
+  document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('vt').textContent=TT[v];placeAll()}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.go);try{location.hash=b.dataset.go}catch(e){}}));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
-$('role').addEventListener('change',e=>{document.body.dataset.role=e.target.value});
+seg('role',v=>{document.body.dataset.role=v;sales()});
+placeAll();requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.seg').forEach(s=>s.classList.add('ready'))));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeAll);
 })();
 </script>
 </body>
